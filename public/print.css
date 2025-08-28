@@ -1,0 +1,38 @@
+@media print {
+
+  /* Hide everything on the page by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /*
+    Now, make only the invoice container and everything inside it visible again.
+    We will add the ID 'invoice-to-print' to our Paper component in the React code.
+  */
+  #invoice-to-print, #invoice-to-print * {
+    visibility: visible;
+  }
+
+  /* 
+    Position the invoice at the very top-left corner of the printed page,
+    removing all margins and padding from the main layout.
+  */
+  #invoice-to-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none; /* Remove the paper's shadow for printing */
+    border: none; /* Remove any borders */
+  }
+
+  /* Ensure the root and body elements don't interfere with the layout */
+  html, body {
+    height: auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+}
